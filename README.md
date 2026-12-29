@@ -64,7 +64,18 @@ For an annual rate, divide by 12 before entering. For example, an annual 12% bec
 - **Custom canvas chart** — gradient bars + dynamic Y-axis labels (no Chart.js)
 - **Mobile-first** — responsive grid down to 360px
 - **Bilingual** — ES / EN toggle with full UI translation
-- **Accessibility** — semantic HTML, ARIA roles on language toggle
+- **Accessibility** — labelled inputs, language toggle as pressed buttons, results announced politely to screen readers, chart described in the active language, `scope` on table headers
+- **Input limits** — values are clamped to each field's declared range (e.g. at most 120 months), and invalid input clears the results instead of leaving stale numbers
+
+## ✦ Tests
+
+The math lives in one pure function (`simulate`, between the `<simulate>` markers in `index.html`), checked against closed-form results with no browser or dependencies:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+They run in CI on every push and pull request.
 
 ## ✦ Browser support
 
