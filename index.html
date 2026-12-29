@@ -477,14 +477,30 @@
     }
     // </simulate>
 
+    // Read a numeric input and clamp it to the same min/max the field declares:
+    // the HTML attributes alone do not stop someone typing 99999999 months.
+    function readNum(id, min, max, int) {
+      const raw = int ? parseInt(document.getElementById(id).value) : parseFloat(document.getElementById(id).value);
+      if (!Number.isFinite(raw)) return 0;
+      return Math.min(max, Math.max(min, raw));
+    }
+
+    function clearResults() {
+      ['resFinal', 'resInvested', 'resInterest'].forEach(id => { document.getElementById(id).textContent = '$0.00'; });
+      document.getElementById('resReturn').textContent = '0.00%';
+      document.getElementById('calcTableBody').innerHTML = '';
+      const c = document.getElementById('calcChart');
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
     function calculate() {
-      const balance = parseFloat(document.getElementById('calcBalance').value) || 0;
-      const rate    = parseFloat(document.getElementById('calcRate').value)    || 0;
-      const months  = parseInt(document.getElementById('calcMonths').value)    || 0;
-      const deposit = parseFloat(document.getElementById('calcDeposit').value) || 0;
+      const balance = readNum('calcBalance', 0, 10000000);
+      const rate    = readNum('calcRate',    0, 100);
+      const months  = readNum('calcMonths',  0, 120, true);
+      const deposit = readNum('calcDeposit', 0, 1000000);
 
       const sim = simulate(balance, rate, months, deposit);
-      if (!sim) return;
+      if (!sim) { clearResults(); return; }
       const { rows, totalInvested, finalBalance, totalInterest, totalReturn } = sim;
 
       // Summary
