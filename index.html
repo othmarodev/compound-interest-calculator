@@ -316,7 +316,7 @@
 
       <!-- Results -->
       <div class="calc-results">
-        <div class="calc-summary">
+        <div class="calc-summary" role="status" aria-live="polite" aria-atomic="true">
           <div class="summary-card">
             <span class="summary-label" data-i18n="finalLabel">Balance final</span>
             <span class="summary-value gold-val" id="resFinal">$0.00</span>
@@ -336,7 +336,7 @@
         </div>
 
         <div class="calc-chart-box">
-          <canvas id="calcChart" aria-label="Bar chart of monthly balance growth"></canvas>
+          <canvas id="calcChart" role="img" aria-label="Bar chart of monthly balance growth"></canvas>
         </div>
 
         <div class="calc-table-wrap">
@@ -393,6 +393,7 @@
         returnLabel:   'Rentabilidad total',
         th1: 'Mes', th2: 'Balance inicial', th3: 'Ganancia', th4: 'Aporte', th5: 'Balance final',
         totalRow:      'Total',
+        chartLabel:    (from, to) => `Gráfico de barras del crecimiento mensual: de ${from} a ${to}`,
         footer:        'Open-source · Licencia MIT · Hecho por'
       },
       en: {
@@ -413,6 +414,7 @@
         returnLabel:   'Total return',
         th1: 'Month', th2: 'Initial balance', th3: 'Gain', th4: 'Deposit', th5: 'Final balance',
         totalRow:      'Total',
+        chartLabel:    (from, to) => `Bar chart of monthly balance growth: from ${from} to ${to}`,
         footer:        'Open-source · MIT License · Made by'
       }
     };
@@ -531,6 +533,7 @@
       `;
 
       // Chart
+      document.getElementById('calcChart').setAttribute('aria-label', dict.chartLabel(usd(rows[0].init), usd(finalBalance)));
       drawChart(rows);
     }
 
