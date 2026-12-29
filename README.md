@@ -81,6 +81,14 @@ They run in CI on every push and pull request.
 
 Everything ES2018+. Tested on Chrome, Safari, Firefox, Edge. Works on iOS Safari and Chrome mobile.
 
+## ✦ En español
+
+Calculadora de interés compuesto **sin dependencias**, en un solo `index.html`. Simula el crecimiento de un balance inicial con **aportes mensuales** y una **ganancia mensual fija**, y actualiza en tiempo real el balance final, el capital invertido, el interés generado, la rentabilidad total, un gráfico de barras y la tabla mes a mes. La interfaz se cambia entre ES y EN con el botón de la esquina.
+
+- La ganancia es **mensual**: para una tasa anual del 12%, escribe 1.
+- El aporte se suma **después** de la ganancia de cada mes.
+- Plazo máximo: 120 meses. Para probarla, abre `index.html` en cualquier navegador.
+
 ## ✦ Origin
 
 Originally part of [fallaox.com](https://fallaox.com) — an automated trading platform — where investors use it to simulate strategy returns. Extracted as a standalone open-source tool because the math doesn't belong to anyone, and a clean compound-interest calculator is something everyone needs eventually.
