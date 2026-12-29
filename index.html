@@ -257,9 +257,9 @@
         <span class="brand-dot"></span>
         <span>Compound Calc</span>
       </div>
-      <div class="lang-toggle" role="tablist" aria-label="Language">
-        <button class="lang-btn active" data-lang="es" role="tab" aria-selected="true">ES</button>
-        <button class="lang-btn"        data-lang="en" role="tab" aria-selected="false">EN</button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button class="lang-btn"        data-lang="en" aria-pressed="false">EN</button>
       </div>
     </header>
 
@@ -344,11 +344,11 @@
             <table class="calc-table">
               <thead>
                 <tr>
-                  <th data-i18n="th1">Mes</th>
-                  <th data-i18n="th2">Balance inicial</th>
-                  <th data-i18n="th3">Ganancia</th>
-                  <th data-i18n="th4">Aporte</th>
-                  <th data-i18n="th5">Balance final</th>
+                  <th scope="col" data-i18n="th1">Mes</th>
+                  <th scope="col" data-i18n="th2">Balance inicial</th>
+                  <th scope="col" data-i18n="th3">Ganancia</th>
+                  <th scope="col" data-i18n="th4">Aporte</th>
+                  <th scope="col" data-i18n="th5">Balance final</th>
                 </tr>
               </thead>
               <tbody id="calcTableBody"></tbody>
@@ -436,7 +436,7 @@
       document.querySelectorAll('.lang-btn').forEach(b => {
         const active = b.dataset.lang === lang;
         b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
       // Re-render results so the total-row label and date format follow lang
