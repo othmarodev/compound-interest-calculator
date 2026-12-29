@@ -454,13 +454,10 @@
       return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function calculate() {
-      const balance = parseFloat(document.getElementById('calcBalance').value) || 0;
-      const rate    = parseFloat(document.getElementById('calcRate').value)    || 0;
-      const months  = parseInt(document.getElementById('calcMonths').value)    || 0;
-      const deposit = parseFloat(document.getElementById('calcDeposit').value) || 0;
-
-      if (balance <= 0 || rate <= 0 || months <= 0) return;
+    // <simulate>
+    // Pure math, no DOM: easy to test (see tests/simulate.test.mjs).
+    function simulate(balance, rate, months, deposit) {
+      if (!(balance > 0) || !(rate > 0) || !(months > 0)) return null;
 
       const rows = [];
       let current = balance;
@@ -476,6 +473,19 @@
       const finalBalance  = rows[rows.length - 1].final;
       const totalInterest = finalBalance - totalInvested;
       const totalReturn   = (totalInterest / totalInvested) * 100;
+      return { rows, totalInvested, finalBalance, totalInterest, totalReturn };
+    }
+    // </simulate>
+
+    function calculate() {
+      const balance = parseFloat(document.getElementById('calcBalance').value) || 0;
+      const rate    = parseFloat(document.getElementById('calcRate').value)    || 0;
+      const months  = parseInt(document.getElementById('calcMonths').value)    || 0;
+      const deposit = parseFloat(document.getElementById('calcDeposit').value) || 0;
+
+      const sim = simulate(balance, rate, months, deposit);
+      if (!sim) return;
+      const { rows, totalInvested, finalBalance, totalInterest, totalReturn } = sim;
 
       // Summary
       document.getElementById('resFinal').textContent    = usd(finalBalance);
